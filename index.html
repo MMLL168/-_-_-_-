@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名古屋・橫濱・東京 6日行程 2026/5/20</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d4a;
+    --accent: #e8b86d;
+    --accent2: #7eb8f7;
+    --accent3: #f28c8c;
+    --text: #e8eaf0;
+    --text-muted: #8896b3;
+    --green: #6fcfa8;
+    --purple: #a78bfa;
+    --tag-bg: #1e2d4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0d1b35 0%, #1a2847 60%, #0d1b35 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px 22px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  }
+  .header-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .header-title span { color: var(--text); font-weight: 400; font-size: .8em; }
+  .trip-meta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .meta-badge {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: .78rem;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .meta-badge i { color: var(--accent2); }
+
+  /* ── Tabs ── */
+  .tabs-bar {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none; padding: 18px 24px 0;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: .82rem;
+    color: var(--text-muted);
+    padding: 10px 18px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    position: relative;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+  .tab-day-num {
+    display: inline-block;
+    background: var(--surface2);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    line-height: 22px;
+    text-align: center;
+    font-size: .75rem;
+    margin-right: 6px;
+    font-weight: 700;
+  }
+  .tab-btn.active .tab-day-num {
+    background: var(--accent);
+    color: #0a0e1a;
+  }
+
+  /* ── Main layout ── */
+  .main {
+    max-width: 1100px; margin: 0 auto;
+    padding: 24px 24px 60px;
+  }
+
+  /* ── Day Panel ── */
+  .day-panel { display: none; animation: fadeIn .3s ease; }
+  .day-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .day-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-badge {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .day-info h2 {
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .day-info .day-date { font-size: .82rem; color: var(--text-muted); }
+  .day-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: .73rem; padding: 3px 10px; border-radius: 12px;
+    font-weight: 500;
+  }
+  .tag-shop { background: #1a2f3a; color: #7eb8f7; border: 1px solid #2a4a5a; }
+  .tag-food { background: #2a1e1e; color: #f28c8c; border: 1px solid #4a2a2a; }
+  .tag-travel { background: #1e2a1e; color: #6fcfa8; border: 1px solid #2a4a2a; }
+  .tag-sight { background: #2a2030; color: #a78bfa; border: 1px solid #3a2a50; }
+  .tag-flight { background: #2a2010; color: #e8b86d; border: 1px solid #4a3a10; }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .grid-full { grid-template-columns: 1fr; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 780px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: #2e4070; }
+  .card-header {
+    padding: 14px 18px 10px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .icon-blue { background: #1a2f50; }
+  .icon-orange { background: #2a2010; }
+  .icon-green { background: #1a2e24; }
+  .icon-red { background: #2e1a1a; }
+  .icon-purple { background: #221a34; }
+  .card-title { font-size: .9rem; font-weight: 700; }
+  .card-body { padding: 14px 18px 16px; }
+
+  /* ── Timeline ── */
+  .timeline { list-style: none; }
+  .timeline li {
+    display: flex; gap: 12px;
+    padding: 7px 0;
+    position: relative;
+    font-size: .84rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .timeline li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px; top: 24px;
+    width: 1px; height: calc(100% - 8px);
+    background: var(--border);
+  }
+  .tl-dot {
+    width: 17px; height: 17px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    flex-shrink: 0;
+    margin-top: 3px;
+    position: relative; z-index: 1;
+  }
+  .tl-dot.dot-green { border-color: var(--green); }
+  .tl-dot.dot-blue { border-color: var(--accent2); }
+  .tl-dot.dot-red { border-color: var(--accent3); }
+  .tl-dot.dot-purple { border-color: var(--purple); }
+  .tl-content strong { display: block; font-weight: 600; margin-bottom: 2px; }
+  .tl-content p { color: var(--text-muted); font-size: .8rem; }
+
+  /* ── Route steps ── */
+  .route { list-style: none; }
+  .route li {
+    padding: 8px 0; font-size: .82rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.55;
+  }
+  .route li:last-child { border-bottom: none; }
+  .route-step {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: .7rem;
+    font-weight: 700;
+    color: var(--accent2);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── Booking ── */
+  .booking-row {
+    display: flex; gap: 8px;
+    font-size: .82rem; line-height: 1.6;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .booking-row:last-child { border-bottom: none; }
+  .booking-label {
+    color: var(--text-muted); min-width: 72px; flex-shrink: 0; font-size: .78rem;
+  }
+  .booking-value { color: var(--text); }
+  .booking-value strong { color: var(--accent); }
+
+  /* ── Tips ── */
+  .tip-box {
+    background: #111c2e;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: .82rem; line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .tip-box.tip-warn { border-left-color: var(--accent3); }
+  .tip-box.tip-success { border-left-color: var(--green); }
+  .tip-box.tip-gold { border-left-color: var(--accent); }
+  .tip-title { font-weight: 700; margin-bottom: 4px; font-size: .8rem; color: var(--accent2); }
+  .tip-box.tip-warn .tip-title { color: var(--accent3); }
+  .tip-box.tip-success .tip-title { color: var(--green); }
+  .tip-box.tip-gold .tip-title { color: var(--accent); }
+
+  /* ── Section title ── */
+  .section-title {
+    font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin: 18px 0 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── Comparison panel ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    font-size: .78rem;
+    letter-spacing: .05em;
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: #111d30; }
+  .win { color: var(--green); font-weight: 700; }
+  .lose { color: var(--text-muted); }
+  .winner-badge {
+    display: inline-block;
+    background: #1a2e1a; border: 1px solid #2a4a2a;
+    color: var(--green); border-radius: 12px;
+    padding: 2px 10px; font-size: .72rem; font-weight: 700;
+  }
+
+  /* ── Stars ── */
+  .stars { color: var(--accent); font-size: .9rem; }
+
+  /* ── Places list ── */
+  .places-list { list-style: none; }
+  .places-list li {
+    padding: 7px 0; font-size: .83rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.5;
+  }
+  .places-list li:last-child { border-bottom: none; }
+  .place-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 7px; }
+
+  /* ── Skyliner special ── */
+  .highlight-box {
+    background: linear-gradient(135deg, #1a2a14 0%, #1e2f18 100%);
+    border: 1px solid #2a4a20;
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: .85rem; line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .highlight-box h4 { color: var(--green); font-size: .9rem; margin-bottom: 8px; }
+
+  /* ── Flight card ── */
+  .flight-card {
+    background: linear-gradient(135deg, #0d1d30 0%, #162038 100%);
+    border: 1px solid #1e3a5a;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .flight-time {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--accent2);
+    line-height: 1;
+  }
+  .flight-arrow { color: var(--text-muted); font-size: 1.2rem; align-self: center; }
+  .flight-detail { font-size: .8rem; color: var(--text-muted); margin-top: 3px; }
+  .flight-info-col { display: flex; flex-direction: column; gap: 4px; }
+
+  /* ── Search / Filter ── */
+  .search-wrap {
+    max-width: 1100px; margin: 16px auto 0; padding: 0 24px;
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1; min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 18px;
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: .84rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-input:focus { border-color: var(--accent2); }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  /* ── Quick nav ── */
+  .quick-nav {
+    max-width: 1100px; margin: 12px auto 0; padding: 0 24px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .qnav-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-muted); border-radius: 20px;
+    padding: 5px 14px; font-size: .75rem; cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    transition: all .2s;
+  }
+  .qnav-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* ── Overview tab ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative; overflow: hidden;
+  }
+  .overview-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .overview-card.oc-1::before { background: #e8b86d; }
+  .overview-card.oc-2::before { background: #7eb8f7; }
+  .overview-card.oc-3::before { background: #6fcfa8; }
+  .overview-card.oc-4::before { background: #f28c8c; }
+  .overview-card.oc-5::before { background: #a78bfa; }
+  .overview-card.oc-6::before { background: #f28c8c; }
+  .overview-card:hover { border-color: #2e4070; transform: translateY(-2px); }
+  .oc-day { font-size: .72rem; color: var(--text-muted); margin-bottom: 6px; }
+  .oc-title { font-size: .92rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+  .oc-sub { font-size: .78rem; color: var(--text-muted); line-height: 1.5; }
+  .oc-arrow {
+    position: absolute; bottom: 14px; right: 16px;
+    color: var(--text-muted); font-size: .8rem;
+  }
+  .oc-hotel {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--surface2); border-radius: 8px;
+    padding: 4px 10px; font-size: .75rem; margin-top: 10px;
+  }
+  .oc-hotel-icon { font-size: .7rem; }
+
+  /* ── Price summary ── */
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+    font-size: .84rem;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-amt { font-weight: 700; color: var(--accent); }
+
+  /* ── Scrollable content ── */
+  .scroll-inner { max-height: 320px; overflow-y: auto; padding-right: 4px; }
+  .scroll-inner::-webkit-scrollbar { width: 4px; }
+  .scroll-inner::-webkit-scrollbar-track { background: transparent; }
+  .scroll-inner::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      ✈ 名古屋・橫濱・東京 <span>6日行程</span>
+    </div>
+    <div class="trip-meta">
+      <div class="meta-badge">🗓 2026/5/20–5/25</div>
+      <div class="meta-badge">👥 2位成人</div>
+      <div class="meta-badge">🏨 三井 × JR Mets × 三井上野</div>
+      <div class="meta-badge">✈ 台灣虎航</div>
+    </div>
+  </div>
+</header>
+
+<!-- Tabs -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('overview')">📋 總覽</button>
+  <button class="tab-btn" onclick="showTab('day1')"><span class="tab-day-num">1</span>名古屋抵達</button>
+  <button class="tab-btn" onclick="showTab('day2')"><span class="tab-day-num">2</span>Outlet購物</button>
+  <button class="tab-btn" onclick="showTab('day3')"><span class="tab-day-num">3</span>移動橫濱</button>
+  <button class="tab-btn" onclick="showTab('day4')"><span class="tab-day-num">4</span>橫濱→東京</button>
+  <button class="tab-btn" onclick="showTab('day5')"><span class="tab-day-num">5</span>東京澀谷</button>
+  <button class="tab-btn" onclick="showTab('day6')"><span class="tab-day-num">6</span>返台</button>
+  <button class="tab-btn" onclick="showTab('compare')">⚖ 行程比較</button>
+  <button class="tab-btn" onclick="showTab('booking')">📄 訂單總覽</button>
+</div>
+
+<div class="main">
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="tab-overview" class="day-panel active">
+  <div class="day-header">
+    <div class="day-badge">📋</div>
+    <div class="day-info">
+      <h2>行程總覽 — 快速掌握每日重點</h2>
+      <div class="day-date">點擊任一天卡片可跳至詳細資訊</div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-card oc-1" onclick="showTab('day1')">
+      <div class="oc-day">Day 1 ・ 2026/5/20(三)</div>
+      <div class="oc-title">🛬 名古屋抵達</div>
+      <div class="oc-sub">IT206 12:55 抵達中部國際機場<br>大須商店街 × 大須觀音</div>
+      <div class="oc-hotel">🏠 三井花園飯店名古屋普米爾</div>
+      <div class="oc-arrow">→</div>
+    </div>
+    <div class="overview-card oc-2" onclick="showTab('day2')">
+      <div class="oc-day">Day 2 ・ 2026/5/21(四)</div>
+      <div class="oc-title">🛍 爵士之夢長島 Outlet</div>
+      <div class="oc-sub">名鐵巴士50分 → Outlet<br>傍晚 榮商圈綠洲21夜景</div>
+      <div class="oc-hotel">🏠 名古屋（三井花園）</div>
+      <div class="oc-arrow">→</div>
+    </div>
+    <div class="overview-card oc-3" onclick="showTab('day3')">
+      <div class="oc-day">Day 3 ・ 2026/5/22(五)</div>
+      <div class="oc-title">🚄 Toyota紀念館→橫濱</div>
+      <div class="oc-sub">新幹線 Nozomi → 新橫濱<br>纜車 × 港未來夜景散步</div>
+      <div class="oc-hotel">🏠 JR Mets橫濱</div>
+      <div class="oc-arrow">→</div>
+    </div>
+    <div class="overview-card oc-4" onclick="showTab('day4')">
+      <div class="oc-day">Day 4 ・ 2026/5/23(六)</div>
+      <div class="oc-title">🦆 Sky Duck→上野東京</div>
+      <div class="oc-sub">水陸兩用巴士 × 拉麵博物館<br>上野東京線→上野Check-in</div>
+      <div class="oc-hotel">🏠 三井花園飯店上野</div>
+      <div class="oc-arrow">→</div>
+    </div>
+    <div class="overview-card oc-5" onclick="showTab('day5')">
+      <div class="oc-day">Day 5 ・ 2026/5/24(日)</div>
+      <div class="oc-title">🌆 東京潮流日</div>
+      <div class="oc-sub">明治神宮 → 澀谷全日<br>Sky展望台 × LABI電器</div>
+      <div class="oc-hotel">🏠 上野（三井花園）</div>
+      <div class="oc-arrow">→</div>
+    </div>
+    <div class="overview-card oc-6" onclick="showTab('day6')">
+      <div class="oc-day">Day 6 ・ 2026/5/25(一)</div>
+      <div class="oc-title">🛫 最後採買→返台</div>
+      <div class="oc-sub">阿美橫丁藥妝採買<br>Skyliner 41分→成田 IT203 19:30</div>
+      <div class="oc-hotel">✈ 22:35 抵達桃園T1</div>
+      <div class="oc-arrow">→</div>
+    </div>
+  </div>
+
+  <div class="section-title">📦 訂單快速查詢</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-orange">✈</div>
+        <div class="card-title">台灣虎航 — 去程</div>
+      </div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value"><strong>Y5SLMS</strong></div></div>
+        <div class="booking-row"><div class="booking-label">航班</div><div class="booking-value">IT206 | 09:00 桃園T1 → 12:55 中部T2</div></div>
+        <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F（行李各20公斤）</div></div>
+        <div class="booking-row"><div class="booking-label">餐點</div><div class="booking-value">兩份油蔥雞飯</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-orange">✈</div>
+        <div class="card-title">台灣虎航 — 回程</div>
+      </div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value"><strong>N7TWTZ</strong></div></div>
+        <div class="booking-row"><div class="booking-label">航班</div><div class="booking-value">IT203 | 19:30 成田T2 → 22:35 桃園T1</div></div>
+        <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F（行李各25公斤）</div></div>
+        <div class="booking-row"><div class="booking-label">餐點</div><div class="booking-value">無</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">名古屋住宿</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>三井花園名古屋普米爾</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">957962354</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/20 ~ 5/22（2晚）</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">戶外景觀 雙人床</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">橫濱住宿</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>JR東日本橫濱METS</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">ORD0028592109</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/22 ~ 5/23（1晚）</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">高級單人房 雙人床</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">東京住宿</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>三井花園酒店上野</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">ORD0028584632</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/23 ~ 5/25（2晚）</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">標準房 雙人床</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ DAY 1 ═══ -->
+<div id="tab-day1" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">01</div>
+    <div class="day-info">
+      <h2>名古屋抵達・大須商店街</h2>
+      <div class="day-date">2026/5/20 (三) ・ 飛行日</div>
+      <div class="day-tags">
+        <span class="tag tag-flight">✈ 台灣→名古屋</span>
+        <span class="tag tag-sight">⛩ 大須觀音</span>
+        <span class="tag tag-shop">🛍 商店街</span>
+        <span class="tag tag-food">🍡 小吃</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-orange">✈</div><div class="card-title">去程航班</div></div>
+      <div class="card-body">
+        <div class="flight-card">
+          <div>
+            <div class="flight-time">09:00</div>
+            <div class="flight-detail">桃園 Terminal 1</div>
+          </div>
+          <div class="flight-arrow">──✈──▶</div>
+          <div>
+            <div class="flight-time">12:55</div>
+            <div class="flight-detail">名古屋中部 Terminal 2</div>
+          </div>
+        </div>
+        <div class="booking-row"><div class="booking-label">航班</div><div class="booking-value"><strong>IT206</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">Y5SLMS</div></div>
+        <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F</div></div>
+        <div class="booking-row"><div class="booking-label">行李</div><div class="booking-value">各20公斤</div></div>
+        <div class="booking-row"><div class="booking-label">餐點</div><div class="booking-value">油蔥雞飯 ×2</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚅</div><div class="card-title">機場 → 飯店交通</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">Step 1</span>出海關後跟指標往「Train」，電動步道至中部國際空港站，步行約10分</li>
+          <li><span class="route-step">Step 2</span>搭 <strong>名鐵 μ-SKY 特急</strong>（推薦）→ 名古屋站<br><span style="color:var(--accent);font-weight:700">28分鐘直達 ｜ 乘車券980円 + 特急券450円 = 1,430円</span></li>
+          <li><span class="route-step">Step 3</span>名鐵名古屋站往「Miyako地下街」走，跟 Symphony Toyota Building 指標<br>抵達後搭電梯上 <strong>18樓</strong> = 飯店大廳</li>
+        </ul>
+        <div class="tip-box tip-gold" style="margin-top:10px">
+          <div class="tip-title">💡 迷路備用方案</div>
+          地面層沿「名驛通」往南走，看到很高的新大樓（Symphony Toyota Building）就是了，飯店入口在1樓有標示。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🗺 下午行程</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚇</div><div class="card-title">飯店 → 大須觀音（地鐵）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">東山線</span>名古屋站 → 伏見站（1站，黃色線往榮・藤之丘）</li>
+          <li><span class="route-step">鶴舞線</span>伏見站 → 大須觀音站（1站，藍色線往赤池・豐田市）</li>
+          <li><span class="route-step">出站</span>走 2號出口，出站即見大須觀音寺</li>
+        </ul>
+        <div style="margin-top:10px; font-size:.83rem; color:var(--accent2)">⏱ 約20-25分 ｜ 💴 210円/人</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-red">🍜</div><div class="card-title">大須必吃美食</div></div>
+      <div class="card-body">
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div><strong>矢場丼 矢場町本店</strong> — 名古屋名物味噌豬排</div></li>
+          <li><div class="place-dot"></div><div><strong>konparu コンパル 大須本店</strong> — 炸蝦三明治</div></li>
+          <li><div class="place-dot"></div><div><strong>御手洗糰子 新雀本店</strong> — tabelog百名店，一串100円</div></li>
+          <li><div class="place-dot"></div><div><strong>水曜日的愛麗絲</strong> — 網美打卡店</div></li>
+          <li><div class="place-dot"></div><div>東仁王門通交叉口：<strong>大須吉祥物巨大招財貓</strong></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box tip-success">
+    <div class="tip-title">🏨 今晚住宿：三井花園飯店名古屋普米爾（18樓大廳）</div>
+    訂單 957962354 ｜ 5/20~5/22（2晚）｜ 戶外景觀雙人床
+  </div>
+</div>
+
+
+<!-- ═══ DAY 2 ═══ -->
+<div id="tab-day2" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">02</div>
+    <div class="day-info">
+      <h2>爵士之夢長島 Outlet・榮商圈夜景</h2>
+      <div class="day-date">2026/5/21 (四) ・ 購物日</div>
+      <div class="day-tags">
+        <span class="tag tag-shop">🛍 長島Outlet</span>
+        <span class="tag tag-sight">🌃 綠洲21夜景</span>
+        <span class="tag tag-food">🍗 世界的山將</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚌</div><div class="card-title">飯店 → Outlet（名鐵巴士）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">Step 1</span>飯店走地下街/空橋到「名鐵巴士中心」（名鐵百貨別館樓上，地標 <strong>Nana-chan大人偶</strong>），約5-8分</li>
+          <li><span class="route-step">Step 2</span>電梯/手扶梯上 <strong>4樓</strong>，前往 <strong>22號月台</strong></li>
+          <li><span class="route-step">Step 3</span>3樓售票或IC卡（Suica/ICOCA），確認車頭「長島溫泉」</li>
+          <li><span class="route-step">車程</span><strong>約50分鐘</strong>（高速公路）｜單程約1,200円｜來回約2,100円</li>
+          <li><span class="route-step">抵達</span>終點站下車，Outlet <strong>西入口（West Entrance）</strong>就在旁邊</li>
+        </ul>
+        <div class="tip-box" style="margin-top:10px">
+          <div class="tip-title">⏰ 建議搭09:00班次</div>
+          約09:50抵達，剛好在10:00開門前排隊，避開人潮。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-green">🌆</div><div class="card-title">傍晚：Outlet → 榮商圈（特別路線）</div></div>
+      <div class="card-body">
+        <div class="tip-box tip-gold">
+          <div class="tip-title">🌟 推薦特別路線：直達榮！</div>
+          長島溫泉有往「榮 (Oasis 21)」的高速巴士，<strong>傍晚16:00後約每小時一班</strong>，下車就是綠洲21，免拖行李擠地鐵！<br><br>
+          票價：約1,400円 ｜ 下車地：榮巴士總站（Oasis 21）
+        </div>
+        <div class="tip-box" style="margin-top:8px">
+          <div class="tip-title">🔄 一般返程路線</div>
+          西入口旁巴士站搭「往名古屋（名鐵巴士中心）」，約50-55分，4樓或3樓下車，步行5分回飯店。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🌃 榮商圈夜景</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-purple">🗼</div><div class="card-title">榮必逛・必吃</div></div>
+      <div class="card-body">
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div><strong>綠洲21（Oasis 21）</strong> — 玻璃帆船夜景，免費入場</div></li>
+          <li><div class="place-dot"></div><div><strong>HARBS</strong> — 水果千層蛋糕總店</div></li>
+          <li><div class="place-dot"></div><div><strong>世界的山將</strong> — 名古屋必吃手羽先（炸雞翅）</div></li>
+          <li><div class="place-dot"></div><div>松坂屋、PARCO購物中心</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚇</div><div class="card-title">榮 → 飯店（深夜返程）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">東山線</span>綠洲21地下B1直通榮站 → 名古屋站（2站，往高畑/名古屋方向）</li>
+          <li><span class="route-step">步行</span>出改札往「Miyako地下街」→ Symphony Toyota Building直結 → 電梯18樓</li>
+        </ul>
+        <div style="color:var(--accent2); font-size:.83rem; margin-top:8px">⏱ 約15-20分 ｜ 💴 210円</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ DAY 3 ═══ -->
+<div id="tab-day3" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">03</div>
+    <div class="day-info">
+      <h2>豐田紀念館・新幹線→橫濱夜景</h2>
+      <div class="day-date">2026/5/22 (五) ・ 移動日</div>
+      <div class="day-tags">
+        <span class="tag tag-sight">🏭 Toyota紀念館</span>
+        <span class="tag tag-travel">🚄 新幹線</span>
+        <span class="tag tag-sight">🎡 橫濱夜景</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-green">🏭</div><div class="card-title">早上：豐田產業技術紀念館</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">名鐵</span>飯店走地下街至名鐵名古屋站</li>
+          <li><span class="route-step">1站</span>搭名鐵名古屋本線（往岐阜/一宮普通列車）→「榮生站（Sako）」下車</li>
+          <li><span class="route-step">步行</span>出站跟指標步行約3分鐘抵達</li>
+        </ul>
+        <div style="color:var(--accent2); font-size:.83rem; margin-top:8px">⏱ 含走路約20分 ｜ 💴 190円</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚄</div><div class="card-title">下午：新幹線 名古屋→橫濱（4段）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">Step 1</span>飯店走地下街→ JR名古屋站新幹線改札口</li>
+          <li><span class="route-step">Step 2</span><strong>東海道新幹線 Nozomi（のぞみ）</strong> 名古屋 → 新橫濱<br>約1小時20分 ｜ 指定席約10,600円 ／ 自由席約9,900円</li>
+          <li><span class="route-step">Step 3</span>新橫濱出新幹線改札口 → <strong>JR橫濱線</strong>（往橫濱/櫻木町方向）→ 橫濱站，約13分</li>
+          <li><span class="route-step">Step 4</span>橫濱站往「<strong>北改札</strong>」出站 → 左轉跟「北西口」指標 → 天橋3分 → 飯店（CIAL Annex樓上）</li>
+        </ul>
+        <div class="tip-box tip-warn" style="margin-top:8px">
+          <div class="tip-title">⚠ 關鍵！走北改札</div>
+          勿走中央或南改札，否則在橫濱站迷宮迷路！飯店在北西口CIAL Yokohama Annex樓上。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🌉 晚上：橫濱港未來區</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon icon-purple">🎡</div><div class="card-title">橫濱港未來必玩</div></div>
+    <div class="card-body">
+      <div class="grid" style="margin-bottom:0">
+        <div>
+          <ul class="places-list">
+            <li><div class="place-dot"></div><div><strong>YOKOHAMA AIR CABIN 空中纜車</strong><br>單程套票（含摩天輪）大人1,700円 ｜ 往返套票2,500円</div></li>
+            <li><div class="place-dot"></div><div><strong>Cosmo Clock 21 摩天輪</strong> — 港未來地標</div></li>
+            <li><div class="place-dot"></div><div><strong>紅磚倉庫</strong> — 2號館最熱門，伴手禮/日系雜貨</div></li>
+          </ul>
+        </div>
+        <div>
+          <ul class="places-list">
+            <li><div class="place-dot"></div><div><strong>合味道紀念館</strong> — 可DIY泡麵（建議Day4早上）</div></li>
+            <li><div class="place-dot"></div><div><strong>橫濱中華街</strong></div></li>
+            <li><div class="place-dot"></div><div><strong>橫濱博覽館</strong> — 必買伴手禮大全</div></li>
+            <li><div class="place-dot"></div><div><strong>新橫濱拉麵博物館</strong>（利尻らーめん味楽推薦）</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box tip-success" style="margin-top:14px">
+    <div class="tip-title">🏨 今晚住宿：JR東日本橫濱METS飯店</div>
+    訂單 ORD0028592109 ｜ 5/22~5/23（1晚）｜ 高級單人房雙人床
+  </div>
+</div>
+
+
+<!-- ═══ DAY 4 ═══ -->
+<div id="tab-day4" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">04</div>
+    <div class="day-info">
+      <h2>Sky Duck・拉麵博物館・移動東京上野</h2>
+      <div class="day-date">2026/5/23 (六) ・ 橫濱→東京</div>
+      <div class="day-tags">
+        <span class="tag tag-sight">🦆 Sky Duck</span>
+        <span class="tag tag-food">🍜 拉麵DIY</span>
+        <span class="tag tag-travel">🚆 橫濱→上野</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-green">🚌</div><div class="card-title">早上：水陸兩用巴士 Sky Duck</div></div>
+      <div class="card-body">
+        <div class="tip-box tip-gold">
+          <div class="tip-title">🦆 Sky Duck 橫濱</div>
+          在紅磚倉庫附近上車，陸地遊覽後直接衝入港灣水面！建議提前上官網預約。
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-red">🍜</div><div class="card-title">中午：日清拉麵博物館（DIY泡麵）</div></div>
+      <div class="card-body">
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div>親手製作「My Cup Noodles」紀念品</div></li>
+          <li><div class="place-dot"></div><div>還可製作手工雞湯拉麵</div></li>
+          <li><div class="place-dot"></div><div>地點：橫濱港未來區內</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🚆 下午：橫濱 → 東京上野 Check-in</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon icon-blue">🚆</div><div class="card-title">橫濱METS → 三井花園上野（全程路線）</div></div>
+    <div class="card-body">
+      <ul class="route">
+        <li><span class="route-step">步行</span>飯店電梯下樓，連通天橋往「JR北改札」進站（注意：進北改札！）</li>
+        <li><span class="route-step">JR</span><strong>上野東京線（Ueno-Tokyo Line）</strong> 往大宮/宇都宮/高崎方向（北行）<br>停川崎・品川・新橋・東京，<strong>第5站=上野</strong>，約30分</li>
+        <li><span class="route-step">⚠</span>勿搭「湘南新宿線」，該線通常不停上野！</li>
+        <li><span class="route-step">出站</span>上野站往「中央改札」出站，左轉跟「淺草口」指標</li>
+        <li><span class="route-step">步行</span>從淺草口出來，往左前方看，過馬路即是三井花園飯店上野（車站正對面）</li>
+      </ul>
+      <div class="tip-box tip-success" style="margin-top:10px">
+        <div class="tip-title">✅ 行李友善路線</div>
+        全程有電梯和手扶梯，大行李移動非常方便。平日7:30-9:00尖峰建議避開。
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🌆 晚上：阿美橫丁探索</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon icon-orange">🏪</div><div class="card-title">飯店 → 阿美橫丁（步行2分）</div></div>
+    <div class="card-body">
+      <ul class="route">
+        <li><span class="route-step">出飯店</span>面對大馬路（昭和通），走天橋跨越馬路</li>
+        <li><span class="route-step">地標</span>往 JR上野站（廣小路口）或旁邊 Yodobashi Camera 方向</li>
+        <li><span class="route-step">入口</span>Yodobashi旁：左邊=<strong>阿美橫丁</strong>（藍色招牌）｜ 右邊=上中（兩條都好逛！）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box tip-success" style="margin-top:14px">
+    <div class="tip-title">🏨 今晚住宿：三井花園酒店上野</div>
+    訂單 ORD0028584632 ｜ 5/23~5/25（2晚）｜ 標準房雙人床
+  </div>
+</div>
+
+
+<!-- ═══ DAY 5 ═══ -->
+<div id="tab-day5" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">05</div>
+    <div class="day-info">
+      <h2>東京潮流日・明治神宮・澀谷全天</h2>
+      <div class="day-date">2026/5/24 (日) ・ 東京最精華</div>
+      <div class="day-tags">
+        <span class="tag tag-sight">⛩ 明治神宮</span>
+        <span class="tag tag-shop">🛍 澀谷</span>
+        <span class="tag tag-sight">🌆 Sky展望台</span>
+        <span class="tag tag-shop">🎧 LABI電器</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-green">⛩</div><div class="card-title">上午：飯店 → 明治神宮</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">進站</span>飯店過馬路進JR上野站（淺草口或中央改札）</li>
+          <li><span class="route-step">山手線</span>JR山手線（綠色）往「池袋・新宿」方向（內環）→ 原宿站（約30分）</li>
+          <li><span class="route-step">出站</span>西口（West Exit）出來右走，即見明治神宮巨大鳥居</li>
+          <li><span class="route-step">步行</span>從神宮橋入口→正殿，被森林包圍的碎石參道，步行<strong>10-15分鐘</strong></li>
+        </ul>
+        <div style="color:var(--accent2); font-size:.83rem; margin-top:8px">💴 210円</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-purple">🌆</div><div class="card-title">明治神宮 → LABI澀谷（步行）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">出口</span>從明治神宮「原宿口（神宮橋）」出</li>
+          <li><span class="route-step">步行</span>沿JR山手線高架橋邊走（往澀谷方向），此路叫「Fire Street（ファイヤー通り）」</li>
+          <li><span class="route-step">地標</span>途經 ニトリ・Tower Records・Disney Store</li>
+          <li><span class="route-step">抵達</span>看到澀谷 MODI 大樓和109百貨，LABI就在旁邊，約15-20分</li>
+        </ul>
+        <div class="tip-box tip-gold" style="margin-top:10px">
+          <div class="tip-title">🎧 LABI澀谷採購清單提醒</div>
+          耳機 ｜ 記憶卡 ｜ 相機配件
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🌆 澀谷全天景點</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon icon-blue">🏙</div><div class="card-title">澀谷必打卡</div></div>
+    <div class="card-body">
+      <div class="grid" style="margin-bottom:0">
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div><strong>Shibuya Sky 展望台</strong> — Scramble Square 頂樓，城市全景</div></li>
+          <li><div class="place-dot"></div><div><strong>澀谷十字路口</strong> — 世界最繁忙行人天國</div></li>
+          <li><div class="place-dot"></div><div><strong>澀谷109</strong> — 購物中心</div></li>
+        </ul>
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div><strong>LABI澀谷</strong> — 電器採購（耳機必買）</div></li>
+          <li><div class="place-dot"></div><div><strong>Hikarie</strong> 百貨、<strong>MODI</strong> 複合商場</div></li>
+          <li><div class="place-dot"></div><div><strong>表參道</strong> — 時尚精品街</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🚇 澀谷 → 飯店（晚上返程）</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon icon-blue">🚇</div><div class="card-title">澀谷 → 上野（銀座線直達）</div></div>
+    <div class="card-body">
+      <ul class="route">
+        <li><span class="route-step">找站</span>銀座線澀谷站位於 <strong>Scramble Square 大樓3樓</strong>（或從Hikarie百貨通），跟黃色G指標往上走</li>
+        <li><span class="route-step">銀座線</span>往「淺草 (Asakusa)」方向 → 上野站（G16）下車，約28分</li>
+        <li><span class="route-step">回飯店</span>走1號或2號出口，過馬路就到三井花園上野</li>
+      </ul>
+      <div style="color:var(--accent2); font-size:.83rem; margin-top:8px">⏱ 約28分 ｜ 💴 210円</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ DAY 6 ═══ -->
+<div id="tab-day6" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">06</div>
+    <div class="day-info">
+      <h2>阿美橫丁最後採買・Skyliner返台</h2>
+      <div class="day-date">2026/5/25 (一) ・ 返台日</div>
+      <div class="day-tags">
+        <span class="tag tag-shop">💊 藥妝採買</span>
+        <span class="tag tag-travel">🚅 Skyliner</span>
+        <span class="tag tag-flight">✈ 成田→桃園</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-header"><div class="card-icon icon-orange">✈</div><div class="card-title">回程航班</div></div>
+    <div class="card-body">
+      <div class="flight-card">
+        <div>
+          <div class="flight-time">19:30</div>
+          <div class="flight-detail">東京成田機場 Terminal 2</div>
+        </div>
+        <div class="flight-arrow">──✈──▶</div>
+        <div>
+          <div class="flight-time">22:35</div>
+          <div class="flight-detail">桃園機場 Terminal 1</div>
+        </div>
+      </div>
+      <div class="booking-row"><div class="booking-label">航班</div><div class="booking-value"><strong>IT203</strong></div></div>
+      <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">N7TWTZ</div></div>
+      <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F</div></div>
+      <div class="booking-row"><div class="booking-label">行李</div><div class="booking-value">各25公斤（比去程多5公斤！）</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-red">🛒</div><div class="card-title">早上：阿美橫丁採買清單</div></div>
+      <div class="card-body">
+        <ul class="places-list">
+          <li><div class="place-dot"></div><div>💊 <strong>藥妝</strong>（肌研/佑柔膏/蚊蟲藥/OK蹦）</div></li>
+          <li><div class="place-dot"></div><div>🍬 <strong>零食</strong>（伴手禮/限定口味）</div></li>
+          <li><div class="place-dot"></div><div>🧴 美妝保養品</div></li>
+          <li><div class="place-dot"></div><div>⌚ 電子產品/配件（記憶卡/線材）</div></li>
+        </ul>
+        <div class="tip-box" style="margin-top:10px">
+          <div class="tip-title">💡 阿美橫丁 vs 上中</div>
+          兩條平行商店街，阿美橫（藍招牌）以食品/藥妝為主；上中較多服飾。兩條都逛！
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🚅</div><div class="card-title">上野 → 成田機場（Skyliner）</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">Step 1</span>飯店出門→過馬路進JR上野站淺草口→穿越大廳往「不忍口」→跟「京成線」指標→過小馬路→<strong>京成上野站</strong></li>
+          <li><span class="route-step">Skyliner</span><strong>京成Skyliner 特急</strong>，直達第2/3航廈<br><strong>最快41分鐘 ｜ 2,570円</strong> ｜ 約每20分一班</li>
+          <li><span class="route-step">航廈</span>在「機場第2候機樓站（Terminal 2·3）」下車（IT203為T2）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>🎉 Skyliner 刷臉購票攻略（超方便！）</h4>
+    <ul style="list-style:none; padding-left:0;">
+      <li style="padding:4px 0">✅ 不用排隊買票：直接走「粉紅色人臉辨識閘口」刷臉，系統自動分配最近一班座位</li>
+      <li style="padding:4px 0">✅ 錯過班次也不怕：例如14:05刷臉 → 自動給14:20的座位，完全不用改票</li>
+      <li style="padding:4px 0">⚠️ <strong>一定要拿實體車票！</strong>刷臉進站時機器會吐出車票，成田出站時需人工窗口出示，目前無刷臉出站服務</li>
+    </ul>
+  </div>
+
+  <div class="tip-box tip-warn">
+    <div class="tip-title">⏰ 成田機場建議抵達時間</div>
+    IT203 19:30起飛，建議最晚 <strong>17:00-17:30</strong> 抵達成田T2。<br>
+    Skyliner 41分，所以最晚 <strong>16:15-16:45</strong> 從京成上野出發。
+  </div>
+</div>
+
+
+<!-- ═══ COMPARE ═══ -->
+<div id="tab-compare" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">⚖</div>
+    <div class="day-info">
+      <h2>行程一 vs 行程二 深度比較</h2>
+      <div class="day-date">都市休閒購物 vs 世界遺產觀光</div>
+    </div>
+  </div>
+
+  <div class="tip-box tip-success" style="margin-bottom:20px">
+    <div class="tip-title">🏆 最終推薦：行程一（都市休閒購物）</div>
+    行程二的 Day 2（高山+合掌村）與 Day 3（橫濱Outlet）交通負擔過重，一天內搭車超過6小時，對兩位大人的悠閒旅行來說太辛苦。
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-body" style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>天數</th>
+            <th>行程一 🏆（都市休閒購物）</th>
+            <th>行程二（世界遺產觀光）</th>
+            <th>交通便利度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Day 1</strong><br>5/20</td>
+            <td class="win">名古屋抵達→大須商店街→大須觀音</td>
+            <td>（同左）</td>
+            <td><span class="stars">⭐⭐⭐⭐⭐</span><br>市區地鐵移動，輕鬆簡單</td>
+          </tr>
+          <tr>
+            <td><strong>Day 2</strong><br>5/21</td>
+            <td class="win">巴士50分→爵士之夢長島Outlet<br>→榮商圈夜景</td>
+            <td class="lose">遠程：高山老街+合掌村<br>來回車程超過5小時</td>
+            <td><span style="color:var(--green)">行程一勝🏆</span><br>行程二單程2.5-3小時，<br>非常累！</td>
+          </tr>
+          <tr>
+            <td><strong>Day 3</strong><br>5/22</td>
+            <td class="win">Toyota紀念館→新幹線→橫濱<br>→摩天輪+港未來散步（走路可到）</td>
+            <td class="lose">Toyota→新幹線→橫濱<br>→再轉車40分去Outlet（已下午3:30）</td>
+            <td><span style="color:var(--green)">行程一勝🏆</span><br>行程一飯店即港未來，<br>行程二跨城疲憊</td>
+          </tr>
+          <tr>
+            <td><strong>Day 4</strong><br>5/23</td>
+            <td class="win">Sky Duck→拉麵博物館→上野Check-in→阿美橫丁</td>
+            <td>（同左，因前天逛Outlet體力較佳）</td>
+            <td><span class="stars">⭐⭐⭐⭐</span><br>上野東京線直達約30分</td>
+          </tr>
+          <tr>
+            <td><strong>Day 5</strong><br>5/24</td>
+            <td>東京潮流日：澀谷全天</td>
+            <td>（同左）</td>
+            <td><span class="stars">⭐⭐⭐⭐</span><br>銀座線直達澀谷約30分</td>
+          </tr>
+          <tr>
+            <td><strong>Day 6</strong><br>5/25</td>
+            <td>阿美橫丁採買→Skyliner→成田返台</td>
+            <td>（同左）</td>
+            <td><span class="stars">⭐⭐⭐⭐⭐</span><br>住上野去機場最方便</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">🔍 深度分析</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-red">⚠</div><div class="card-title">行程二 Day 2 致命傷：高山+合掌村</div></div>
+      <div class="card-body">
+        <ul class="route">
+          <li><span class="route-step">去程</span>名古屋→高山（JR特急Hida，約2.5小時）</li>
+          <li><span class="route-step">轉乘</span>高山→合掌村（濃飛巴士，約50分鐘）</li>
+          <li><span class="route-step">回程</span>合掌村→名古屋（高速巴士，約3小時）</li>
+          <li><span class="route-step">合計</span><strong>一天內乘車超過6小時</strong>，實際景點時間極少，回名古屋已晚上8-9點</li>
+        </ul>
+        <div class="tip-box tip-gold" style="margin-top:10px">
+          <div class="tip-title">💡 若執意要去合掌村</div>
+          強烈建議報名「當地一日遊巴士團（Bus Tour）」，不用自己查時刻表，上車睡覺即可。
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-red">⚠</div><div class="card-title">行程二 Day 3 隱憂：橫濱Outlet時間不夠</div></div>
+      <div class="card-body">
+        <ul class="timeline">
+          <li><div class="tl-dot dot-blue"></div><div class="tl-content"><strong>早上</strong>Toyota紀念館（約2小時）</div></li>
+          <li><div class="tl-dot dot-blue"></div><div class="tl-content"><strong>中午</strong>新幹線去橫濱（含移動約2小時）→ 飯店Check-in</div></li>
+          <li><div class="tl-dot dot-red"></div><div class="tl-content"><strong>已是下午3:30-4:00</strong> → 再搭40分去Outlet</div></li>
+          <li><div class="tl-dot dot-red"></div><div class="tl-content"><strong>快5點抵達，8點關門</strong>，只剩3小時，CP值極低！</div></li>
+        </ul>
+        <div class="tip-box tip-success" style="margin-top:10px">
+          <div class="tip-title">✅ 行程一優勢</div>
+          橫濱摩天輪、纜車、紅磚倉庫就在飯店旁，Check-in完直接散步，非常優雅愜意。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box tip-gold" style="margin-top:16px">
+    <div class="tip-title">💡 最終建議</div>
+    <strong>「放鬆、美食、購物」為主</strong>→ 請選行程一。交通最順，時間最充裕，該逛的、該吃的都沒少。<br><br>
+    <strong>對合掌村有執念</strong>→ 選行程二，但 Day 2 改報名「一日遊巴士團」，且 Day 3 放棄橫濱Outlet改為港區散步，否則連續兩天長途跋涉太疲憊。
+  </div>
+</div>
+
+
+<!-- ═══ BOOKING ═══ -->
+<div id="tab-booking" class="day-panel">
+  <div class="day-header">
+    <div class="day-badge">📄</div>
+    <div class="day-info">
+      <h2>訂單總覽・快速查詢</h2>
+      <div class="day-date">所有預訂資訊集中整理</div>
+    </div>
+  </div>
+
+  <div class="section-title">✈ 航班</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-orange">🛫</div><div class="card-title">去程 IT206</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">訂單號</div><div class="booking-value"><strong style="font-size:1.1em">Y5SLMS</strong></div></div>
+        <div class="booking-row"><div class="booking-label">日期</div><div class="booking-value">2026/5/20 (三)</div></div>
+        <div class="booking-row"><div class="booking-label">出發</div><div class="booking-value">09:00 桃園機場 Terminal 1</div></div>
+        <div class="booking-row"><div class="booking-label">抵達</div><div class="booking-value">12:55 名古屋中部 Terminal 2</div></div>
+        <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F</div></div>
+        <div class="booking-row"><div class="booking-label">行李</div><div class="booking-value">各20公斤</div></div>
+        <div class="booking-row"><div class="booking-label">餐點</div><div class="booking-value">兩份油蔥雞飯</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-orange">🛬</div><div class="card-title">回程 IT203</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">訂單號</div><div class="booking-value"><strong style="font-size:1.1em">N7TWTZ</strong></div></div>
+        <div class="booking-row"><div class="booking-label">日期</div><div class="booking-value">2026/5/25 (一)</div></div>
+        <div class="booking-row"><div class="booking-label">出發</div><div class="booking-value">19:30 成田機場 Terminal 2</div></div>
+        <div class="booking-row"><div class="booking-label">抵達</div><div class="booking-value">22:35 桃園機場 Terminal 1</div></div>
+        <div class="booking-row"><div class="booking-label">座位</div><div class="booking-value">1E、1F</div></div>
+        <div class="booking-row"><div class="booking-label">行李</div><div class="booking-value">各25公斤</div></div>
+        <div class="booking-row"><div class="booking-label">餐點</div><div class="booking-value">無</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">🏨 住宿</div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">名古屋 2晚</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>三井花園飯店名古屋普米爾</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">957962354</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/20（三）Check-in</div></div>
+        <div class="booking-row"><div class="booking-label">退房</div><div class="booking-value">5/22（五）Check-out</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">戶外景觀 1張雙人床</div></div>
+        <div class="booking-row"><div class="booking-label">人數</div><div class="booking-value">2位成人</div></div>
+        <div class="booking-row"><div class="booking-label">備註</div><div class="booking-value">18樓大廳，地下街直結</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">橫濱 1晚</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>JR東日本橫濱METS</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">ORD0028592109</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/22（五）Check-in</div></div>
+        <div class="booking-row"><div class="booking-label">退房</div><div class="booking-value">5/23（六）Check-out</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">高級單人房 1張雙人床</div></div>
+        <div class="booking-row"><div class="booking-label">人數</div><div class="booking-value">2位成人</div></div>
+        <div class="booking-row"><div class="booking-label">備註</div><div class="booking-value">橫濱站北西口CIAL Annex樓上</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon icon-blue">🏨</div><div class="card-title">東京 2晚</div></div>
+      <div class="card-body">
+        <div class="booking-row"><div class="booking-label">飯店</div><div class="booking-value"><strong>三井花園酒店上野/東京</strong></div></div>
+        <div class="booking-row"><div class="booking-label">訂單</div><div class="booking-value">ORD0028584632</div></div>
+        <div class="booking-row"><div class="booking-label">入住</div><div class="booking-value">5/23（六）Check-in</div></div>
+        <div class="booking-row"><div class="booking-label">退房</div><div class="booking-value">5/25（一）Check-out</div></div>
+        <div class="booking-row"><div class="booking-label">房型</div><div class="booking-value">標準房 1張雙人床</div></div>
+        <div class="booking-row"><div class="booking-label">人數</div><div class="booking-value">2位成人</div></div>
+        <div class="booking-row"><div class="booking-label">備註</div><div class="booking-value">JR上野站淺草口正對面</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">💴 交通費用參考</div>
+  <div class="card">
+    <div class="card-body">
+      <div class="price-row"><div>名古屋 名鐵 μ-SKY（機場→名古屋站）×2</div><div class="price-amt">2,860円</div></div>
+      <div class="price-row"><div>長島Outlet 名鐵巴士 來回 ×2</div><div class="price-amt">~4,200円</div></div>
+      <div class="price-row"><div>新幹線 Nozomi 名古屋→新橫濱 ×2（指定席）</div><div class="price-amt">21,200円</div></div>
+      <div class="price-row"><div>橫濱空中纜車+摩天輪套票 ×2</div><div class="price-amt">3,400円</div></div>
+      <div class="price-row"><div>京成 Skyliner 上野→成田 ×2</div><div class="price-amt">5,140円</div></div>
+      <div class="price-row"><div>地鐵零散費用（各段210円×多趟）</div><div class="price-amt">~4,000円</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(btn => {
+    if (btn.getAttribute('onclick') === `showTab('${id}')`) btn.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
